@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="hero">
+
+<h1>⛏️ Minecraft Clan Network V3</h1>
+
+<p>
+Clan • Creator • Shops • XP • Guides
+</p>
+
+</div>
+
+
+
+
+<div class="creator-line" id="creatorLine">
+
+</div>
+
+
+
+
+
+
+<nav>
+
+<button onclick="showPage('home')">
+🏠 Home
+</button>
+
+<button onclick="showPage('bewerbung')">
+📝 Bewerbungen
+</button>
+
+<button onclick="showPage('shops')">
+🏪 Shops
+</button>
+
+<button onclick="showPage('guides')">
+🏗 Bau Guides
+</button>
+
+<button onclick="showPage('members')">
+👥 Mitglieder
+</button>
+
+<button onclick="showPage('xp')">
+⭐ XP
+</button>
+
+<button onclick="showPage('catalog')">
+🎁 Cosmetics
+</button>
+
+<button onclick="showPage('login')">
+🔐 Zugang
+</button>
+
+</nav>
+
+
+
+
+
+
+
+<section id="home" class="page">
+
+
+<div class="card">
+
+<h2>
+Willkommen im Minecraft Clan
+</h2>
+
+
+<p>
+Die Community-Plattform für Spieler,
+Creator, Builder und Unterstützer.
+</p>
+
+
+</div>
+
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<h3>
+🎥 Creator System
+</h3>
+
+<p>
+Bewirb dich und werde Teil der Creator-Leiste.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+🏗 Bau Guides
+</h3>
+
+<p>
+Exklusive Bauprojekte für Mitglieder.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+⭐ XP Belohnungen
+</h3>
+
+<p>
+Sammle XP und schalte Cosmetics frei.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="bewerbung" class="page hidden">
+
+
+<div class="card">
+
+<h2>
+👤 Clan Bewerbung
+</h2>
+
+
+<input id="memberName"
+placeholder="Minecraft Name">
+
+
+<textarea id="memberText"
+placeholder="Warum möchtest du beitreten?">
+</textarea>
+
+
+<button onclick="sendApplication('Member')">
+
+Absenden
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+🎥 Creator Bewerbung
+</h2>
+
+
+
+<input id="creatorName"
+placeholder="Creator Name">
+
+
+<input id="creatorLink"
+placeholder="Kanal Link">
+
+
+<textarea id="creatorText"
+placeholder="Content Beschreibung">
+</textarea>
+
+
+<button onclick="sendApplication('Creator')">
+
+Bewerben
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+💎 Investor Bewerbung
+</h2>
+
+
+<textarea id="investorText"
+placeholder="Unterstützung">
+</textarea>
+
+
+<button onclick="sendApplication('Investor')">
+
+Senden
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="shops" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+🏪 Spieler Shops
+</h2>
+
+
+<input id="shopName"
+placeholder="Shop Name">
+
+
+<textarea id="shopDescription"
+placeholder="Beschreibung">
+</textarea>
+
+
+
+<select id="citybuild">
+
+<option>Citybuild 1</option>
+<option>Citybuild 2</option>
+<option>Citybuild 3</option>
+<option>Citybuild 4</option>
+<option>Citybuild 5</option>
+<option>Citybuild 6</option>
+
+</select>
+
+
+
+<input type="file" id="shopImage">
+
+
+
+<button onclick="createShop()">
+
+Shop erstellen
+
+</button>
+
+
+<div id="shopList">
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="guides" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+🏗 Bau Guides
+</h2>
+
+
+<div id="guideList">
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="members" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+👥 Clan Mitglieder
+</h2>
+
+
+<div id="memberList">
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="xp" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+⭐ XP System
+</h2>
+
+
+<h1 id="xpValue
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
