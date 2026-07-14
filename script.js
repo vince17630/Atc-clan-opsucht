@@ -1,7 +1,8 @@
 /* =====================================
-Minecraft Clan Network V3
+Minecraft Clan Network V2
 JavaScript KOMPLETT
 ===================================== */
+
 
 
 let clanData = {
@@ -12,37 +13,24 @@ users:[
 name:"Owner",
 password:"OWNER123",
 role:"Owner",
-xp:2000,
-inventory:[]
+xp:1000
 },
 
 {
 name:"Admin",
 password:"ADMIN123",
 role:"Admin",
-xp:1000,
-inventory:[]
+xp:500
 },
 
 {
 name:"Supporter",
 password:"SUPPORT123",
 role:"Supporter",
-xp:500,
-inventory:[]
+xp:300
 }
 
 ],
-
-
-codes:[
-
-"OWNER123",
-"ADMIN123",
-"SUPPORT123"
-
-],
-
 
 
 applications:[],
@@ -59,15 +47,18 @@ creators:[
 {
 name:"SteveYT",
 link:"https://youtube.com"
+},
+
+{
+name:"BlockMaster",
+link:"https://twitch.tv"
 }
 
-],
-
-
-cosmetics:[]
+]
 
 
 };
+
 
 
 
@@ -78,18 +69,18 @@ let currentUser=null;
 
 
 
+// ===============================
+// SPEICHERN / LADEN
+// ===============================
 
-
-// ==========================
-// SPEICHERN
-// ==========================
 
 
 function saveData(){
 
+
 localStorage.setItem(
 
-"MC_CLAN_V3",
+"MCClanV2",
 
 JSON.stringify(clanData)
 
@@ -102,15 +93,13 @@ JSON.stringify(clanData)
 
 
 
-
-
 function loadData(){
 
 
 let data=
 
 localStorage.getItem(
-"MC_CLAN_V3"
+"MCClanV2"
 );
 
 
@@ -129,8 +118,6 @@ loadCreators();
 
 loadMembers();
 
-loadGuides();
-
 updateXP();
 
 
@@ -144,12 +131,13 @@ updateXP();
 
 
 
-// ==========================
+// ===============================
 // SEITEN
-// ==========================
+// ===============================
 
 
 function showPage(page){
+
 
 
 let pages=[
@@ -157,7 +145,6 @@ let pages=[
 "home",
 "bewerbung",
 "shops",
-"guides",
 "members",
 "xp",
 "catalog",
@@ -171,6 +158,7 @@ let pages=[
 
 
 pages.forEach(function(p){
+
 
 
 let element=
@@ -203,6 +191,7 @@ target.classList.remove("hidden");
 }
 
 
+
 }
 
 
@@ -213,16 +202,125 @@ target.classList.remove("hidden");
 
 
 
-// ==========================
-// LOGIN
-// ==========================
+// ===============================
+// LOGIN SYSTEM
+// ===============================
+
 
 
 function loginUser(){
 
 
 
-let name=
+let username=
 
 document.getElementById(
-"username
+"username"
+).value;
+
+
+
+let password=
+
+document.getElementById(
+"password"
+).value;
+
+
+
+
+
+let user=
+
+clanData.users.find(
+
+u=>
+
+u.name===username &&
+
+u.password===password
+
+);
+
+
+
+
+
+if(user){
+
+
+currentUser=user;
+
+
+
+alert(
+
+"Willkommen "+
+
+user.name+
+
+" | Rolle: "+
+
+user.role
+
+);
+
+
+
+showPage("profile");
+
+
+
+loadProfile();
+
+
+
+}
+
+else{
+
+
+alert(
+
+"Login falsch"
+
+);
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// PROFIL
+// ===============================
+
+
+function loadProfile(){
+
+
+
+let box=
+
+document.getElementById(
+"profileData"
+);
+
+
+
+if(!currentUser){
+
+
+box.innerHTML=
+
+"Nicht eingelog

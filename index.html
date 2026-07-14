@@ -1,9 +1,20 @@
-<div class="hero">
+<!DOCTYPE html>
+<html lang="en">
 
-<h1>⛏️ Minecraft Clan Network V3</h1>
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="hero">
+
+<h1>⛏️ Minecraft Clan Network V2</h1>
 
 <p>
-Clan • Creator • Shops • XP • Guides
+Clan • Creator • Support • Community
 </p>
 
 </div>
@@ -11,10 +22,7 @@ Clan • Creator • Shops • XP • Guides
 
 
 
-<div class="creator-line" id="creatorLine">
-
-</div>
-
+<div class="creator-line" id="creatorLine"></div>
 
 
 
@@ -27,15 +35,11 @@ Clan • Creator • Shops • XP • Guides
 </button>
 
 <button onclick="showPage('bewerbung')">
-📝 Bewerbungen
+📝 Bewerbung
 </button>
 
 <button onclick="showPage('shops')">
 🏪 Shops
-</button>
-
-<button onclick="showPage('guides')">
-🏗 Bau Guides
 </button>
 
 <button onclick="showPage('members')">
@@ -47,11 +51,15 @@ Clan • Creator • Shops • XP • Guides
 </button>
 
 <button onclick="showPage('catalog')">
-🎁 Cosmetics
+🎁 Katalog
 </button>
 
 <button onclick="showPage('login')">
-🔐 Zugang
+🔐 Login
+</button>
+
+<button onclick="showPage('profile')">
+👤 Profil
 </button>
 
 </nav>
@@ -68,13 +76,13 @@ Clan • Creator • Shops • XP • Guides
 <div class="card">
 
 <h2>
-Willkommen im Minecraft Clan
+Willkommen im Clan
 </h2>
 
 
 <p>
-Die Community-Plattform für Spieler,
-Creator, Builder und Unterstützer.
+Die zentrale Plattform für Minecraft-Spieler,
+Creator und Unterstützer.
 </p>
 
 
@@ -88,11 +96,11 @@ Creator, Builder und Unterstützer.
 <div class="card">
 
 <h3>
-🎥 Creator System
+🎥 Creator Programm
 </h3>
 
 <p>
-Bewirb dich und werde Teil der Creator-Leiste.
+Erstelle Inhalte und werde Teil des Teams.
 </p>
 
 </div>
@@ -144,8 +152,9 @@ Sammle XP und schalte Cosmetics frei.
 
 <div class="card">
 
+
 <h2>
-👤 Clan Bewerbung
+Clan Mitglied
 </h2>
 
 
@@ -159,9 +168,7 @@ placeholder="Warum möchtest du beitreten?">
 
 
 <button onclick="sendApplication('Member')">
-
-Absenden
-
+Bewerben
 </button>
 
 
@@ -177,9 +184,8 @@ Absenden
 
 
 <h2>
-🎥 Creator Bewerbung
+Creator
 </h2>
-
 
 
 <input id="creatorName"
@@ -196,9 +202,7 @@ placeholder="Content Beschreibung">
 
 
 <button onclick="sendApplication('Creator')">
-
-Bewerben
-
+Creator Bewerbung
 </button>
 
 
@@ -210,12 +214,11 @@ Bewerben
 
 
 
-
 <div class="card">
 
 
 <h2>
-💎 Investor Bewerbung
+Investor
 </h2>
 
 
@@ -225,9 +228,7 @@ placeholder="Unterstützung">
 
 
 <button onclick="sendApplication('Investor')">
-
 Senden
-
 </button>
 
 
@@ -251,8 +252,9 @@ Senden
 
 
 <h2>
-🏪 Spieler Shops
+🏪 Shop Marktplatz
 </h2>
+
 
 
 <input id="shopName"
@@ -260,67 +262,37 @@ placeholder="Shop Name">
 
 
 <textarea id="shopDescription"
-placeholder="Beschreibung">
+placeholder="Shop Beschreibung">
 </textarea>
-
 
 
 <select id="citybuild">
 
+
 <option>Citybuild 1</option>
+
 <option>Citybuild 2</option>
+
 <option>Citybuild 3</option>
+
 <option>Citybuild 4</option>
+
 <option>Citybuild 5</option>
+
 <option>Citybuild 6</option>
+
 
 </select>
 
 
 
-<input type="file" id="shopImage">
-
-
-
 <button onclick="createShop()">
-
-Shop erstellen
-
+Shop veröffentlichen
 </button>
 
 
-<div id="shopList">
 
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-
-
-<section id="guides" class="page hidden">
-
-
-<div class="card">
-
-
-<h2>
-🏗 Bau Guides
-</h2>
-
-
-<div id="guideList">
-
-</div>
+<div id="shopList"></div>
 
 
 </div>
@@ -343,13 +315,11 @@ Shop erstellen
 
 
 <h2>
-👥 Clan Mitglieder
+👥 Clan Team
 </h2>
 
 
-<div id="memberList">
-
-</div>
+<div id="memberList"></div>
 
 
 </div>
@@ -372,8 +342,227 @@ Shop erstellen
 
 
 <h2>
-⭐ XP System
+⭐ Daily XP
 </h2>
 
 
-<h1 id="xpValue
+<h1 id="xpValue">
+0 XP
+</h1>
+
+
+<button onclick="dailyXP()">
+Tagesaufgabe
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="catalog" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+🎁 Cosmetic Katalog
+</h2>
+
+
+<div class="item">
+✨ Partikel
+</div>
+
+
+<div class="item">
+🐲 Pets
+</div>
+
+
+<div class="item">
+⚔️ Ränge
+</div>
+
+
+<div class="item">
+🎭 Skins
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="login" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+🔐 Benutzer Login
+</h2>
+
+
+<input id="username"
+placeholder="Benutzername">
+
+
+<input id="password"
+type="password"
+placeholder="Passwort">
+
+
+<button onclick="loginUser()">
+Einloggen
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="profile" class="page hidden">
+
+
+<div class="card">
+
+
+<h2>
+👤 Mein Profil
+</h2>
+
+
+<div id="profileData">
+
+Nicht eingeloggt
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="admin" class="page hidden">
+
+
+<div class="card admin">
+
+
+<h2>
+👑 Admin Panel
+</h2>
+
+
+<div id="adminPanel">
+
+</div>
+
+
+
+<button onclick="createGuide()">
+🏗 Bauguide erstellen
+</button>
+
+
+
+<button onclick="addCreator()">
+🎥 Creator hinzufügen
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section id="support" class="page hidden">
+
+
+<div class="card support">
+
+
+<h2>
+🛡 Supporter Bereich
+</h2>
+
+
+<button onclick="giveXP()">
+XP verschenken
+</button>
+
+
+<div id="supportPanel">
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<footer>
+
+Minecraft Clan Network V2 © 2026
+
+</footer>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
